@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Physio Time 🏀</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <!-- ── Welcome ── -->
+  <section id="screen-welcome" class="screen active">
+    <div class="center-col">
+      <div class="ball-emoji">🏀</div>
+      <h1>Physio Time!</h1>
+      <p class="tagline">9 exercises &nbsp;·&nbsp; 3 sets each</p>
+      <p class="sub-tagline">Your knee's getting stronger every day 💪</p>
+      <button class="btn-primary btn-big" onclick="startSession()">Let's Go! →</button>
+    </div>
+  </section>
+
+  <!-- ── Exercise ── -->
+  <section id="screen-exercise" class="screen">
+
+    <header class="top-bar">
+      <div id="progress-dots" class="progress-dots"></div>
+      <p id="progress-text" class="progress-text"></p>
+    </header>
+
+    <div class="exercise-scroll">
+
+      <div class="exercise-card">
+        <div class="ex-title-row">
+          <span id="ex-icon" class="ex-icon"></span>
+          <h2 id="ex-name" class="ex-name"></h2>
+        </div>
+
+        <div id="ex-badges" class="badges"></div>
+
+        <a id="ex-video-link" class="video-link" target="_blank" rel="noopener">
+          <span class="video-link-icon">▶</span>
+          <span class="video-link-text">Watch exercise video</span>
+          <span class="video-link-arrow">↗</span>
+        </a>
+
+        <p id="ex-instructions" class="instructions"></p>
+
+        <div class="set-row">
+          <span class="set-word">Sets</span>
+          <div id="set-dots" class="set-dots"></div>
+          <span id="set-count-text" class="set-count-text"></span>
+        </div>
+      </div>
+
+      <button id="btn-beat" class="btn-beat" onclick="toggleBeat()">
+        <span id="beat-icon" class="beat-icon">🔊</span>
+        <span class="beat-label-text">1 Hz Beat</span>
+        <span id="beat-badge" class="beat-badge on">ON</span>
+      </button>
+
+      <button id="btn-set-done" class="btn-primary btn-big" onclick="setDone()">
+        Set Done ✓
+      </button>
+
+      <button id="btn-next-ex" class="btn-outline btn-big hidden" onclick="nextExercise()">
+        Next Exercise →
+      </button>
+
+    </div>
+  </section>
+
+  <!-- ── Complete ── -->
+  <section id="screen-complete" class="screen">
+    <div class="center-col">
+      <div id="trophy-emoji" class="trophy-emoji">🏆</div>
+      <h1 class="complete-h1">Session Complete!</h1>
+      <p class="complete-sub">All 9 exercises done!</p>
+      <p class="complete-msg">Incredible work. Your knee is getting stronger! 🏀</p>
+      <button class="btn-primary btn-big" onclick="restart()">Go Again →</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
